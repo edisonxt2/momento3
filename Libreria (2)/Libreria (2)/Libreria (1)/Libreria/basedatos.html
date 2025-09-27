@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libreria Todo a mil</title>
+    <link rel="stylesheet" href="styleindex.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+    <header class="first_title">
+        <!-- <h1>LIBRERÍA TODO A MIL</h1> -->
+        <img src="./imagenes/titulo.png" alt="Titulo">
+    </header>
+
+    <nav class="nav_bar">
+        <a  class="nav_link" href="index.html">Inicio</a>
+        <a  class="nav_link" href="catalogo.html">Catálogo</a>
+        <a  class="nav_link" href="#servicios">Reservar</a>
+        <a  class="nav_link" href="contactanos.html">Contactanos</a>
+        <a  class="nav_link" href="Integrantes.html">Integrantes</a>
+        <a  class="nav_link" href="logica.html">Logica</a>
+        <a  class="nav_link" href="basedatos.html">Modelo DB</a>
+    </nav>
+    <img class="imagen_db" src="imagenes/IMAGEN BD.png" alt="imagen db">
+    
+    
+<h2>Base de datos - Biblioteca</h2>
+    <p>Libreria todo a mil<br>
+    “Donde cada libro es un lazo de confianza.”</p>
+
+<pre><code class="sql">
+Libreria todo a mil 
+“Donde cada libro es un lazo de confianza.”
+
+--Crear base de datos
+CREATE DATABASE biblioteca
+
+--Usar base de datos biblioteca
+USE biblioteca
+
+--Crear primera tabla: LIBROS
+--En esta tabla se guardan todos los libros de la biblioteca
+--Tiene un id único, título, autor, género y la cantidad disponible
+CREATE TABLE libros (
+id_libros INT PRIMARY KEY IDENTITY (1,1),
+titulo VARCHAR(100) NOT NULL,
+autor VARCHAR(50) NOT NULL,
+genero VARCHAR(50) NOT NULL,
+cantidad_disponible INT
+);
+
+--Insertamos datos en la tabla libros (10 registros)
+--Estos libros son de diferentes géneros, autores y con distinta cantidad disponible
+INSERT INTO libros (titulo, autor, genero, cantidad_disponible) VALUES
+('Cien años de soledad', 'Gabriel García Márquez', 'Realismo mágico', 5),
+('1984', 'George Orwell', 'Distopía', 8),
+('El principito', 'Antoine de Saint-Exupéry', 'Fábula', 10),
+('Rayuela', 'Julio Cortázar', 'Novela experimental', 2),
+('Crónica de una muerte anunciada', 'Gabriel García Márquez', 'Novela corta', 6),
+('La sombra del viento', 'Carlos Ruiz Zafón', 'Misterio', 7),
+('Orgullo y prejuicio', 'Jane Austen', 'Romance', 9),
+('La metamorfosis', 'Franz Kafka', 'Ficción filosófica', 5),
+('Fahrenheit 451', 'Ray Bradbury', 'Ciencia ficción', 4),
+('El túnel', 'Ernesto Sabato', 'Psicológica', 3);
+
+--Segunda tabla: USUARIOS
+--Aquí se guardan los datos de las personas registradas en la biblioteca
+--Incluye id único, nombre, apellido, documento único y correo (si no tiene, queda con uno por defecto)
+CREATE TABLE usuarios (
+id_usuarios INT PRIMARY KEY IDENTITY(1,1),
+nombre VARCHAR(100) NOT NULL,
+apellido VARCHAR(100),
+documento VARCHAR(20) UNIQUE,
+correo VARCHAR(100) DEFAULT 'notienecorreo@gmail.com'
+);
+
+--Insertamos 10 usuarios
+INSERT INTO usuarios (nombre, apellido, documento, correo) VALUES
+('Laura', 'Martínez', '1002345678', 'laura.martinez@gmail.com'),
+('Carlos', 'Ramírez', '1009876543', 'carlos.ramirez@hotmail.com'),
+('María', 'González', '1011234567',DEFAULT),
+('Andrés', 'Pérez', '1023456789', 'andresperez@outlook.com'),
+('Camila', 'López', '1034567890',DEFAULT),
+('Juan', 'Torres', '1045678901', 'juan.torres@gmail.com'),
+('Valentina', 'Mejía', '1056789012', 'valenmejia@yahoo.com'),
+('Felipe', 'Restrepo', '1067890123',DEFAULT),
+('Sofía', 'Giraldo', '1078901234', 'sofia.giraldo@hotmail.com'),
+('Mateo', 'Salazar', '1089012345', 'mateosalazar@gmail.com');
+
+--Agrego un campo nuevo a usuarios (fecha de nacimiento)
+--Esto para en un futuro poder recomendar libros según edad
+ALTER TABLE usuarios
+ADD fecha_nacimiento DATE;
+
+--Actualizo la fecha de nacimiento de los usuarios con UPDATE
+UPDATE usuarios SET fecha_nacimiento = '1995-04-12' WHERE id_usuarios = 1; 
+UPDATE usuarios SET fecha_nacimiento = '1989-11-30' WHERE id_usuarios = 2;
+UPDATE usuarios SET fecha_nacimiento = '1998-06-22' WHERE id_usuarios = 3; 
+UPDATE usuarios SET fecha_nacimiento = '1992-03-15' WHERE id_usuarios = 4; 
+UPDATE usuarios SET fecha_nacimiento = '2000-09-05' WHERE id_usuarios = 5; 
+UPDATE usuarios SET fecha_nacimiento = '1990-12-01' WHERE id_usuarios = 6; 
+UPDATE usuarios SET fecha_nacimiento = '1996-08-18' WHERE id_usuarios = 7; 
+UPDATE usuarios SET fecha_nacimiento = '1987-07-27' WHERE id_usuarios = 8; 
+UPDATE usuarios SET fecha_nacimiento = '1993-02-10' WHERE id_usuarios = 9; 
+UPDATE usuarios SET fecha_nacimiento = '1999-01-25' WHERE id_usuarios = 10; 
+
+--Tercera tabla: PRESTAMOS
+--Aquí se guardan los préstamos de libros a usuarios
+--Se relaciona con usuarios y libros a través de llaves foráneas (FK)
+CREATE TABLE prestamos (
+id_prestamo INT PRIMARY KEY IDENTITY(1,1),
+id_usuarios INT NOT NULL FOREIGN KEY (id_usuarios) REFERENCES usuarios(id_usuarios), --relación con usuarios
+id_libros INT NOT NULL,
+fecha_prestamo DATE NOT NULL,
+fecha_devolucion DATE NOT NULL,
+FOREIGN KEY (id_libros) REFERENCES libros(id_libros) --relación con libros
+);
+
+--Agregamos datos a préstamos (10 registros)
+INSERT INTO prestamos (id_usuarios, id_libros, fecha_prestamo, fecha_devolucion) VALUES
+(1, 3, '2025-08-01', '2025-08-08'), 
+(2, 7, '2025-08-02', '2025-08-09'), 
+(3, 1, '2025-08-03', '2025-08-10'), 
+(4, 5, '2025-08-04', '2025-08-11'), 
+(5, 2, '2025-08-05', '2025-08-12'), 
+(6, 6, '2025-08-06', '2025-08-13'), 
+(7, 4, '2025-08-07', '2025-08-14'), 
+(8, 8, '2025-08-07', '2025-08-14'), 
+(9, 9, '2025-08-08', '2025-08-15'), 
+(10, 10, '2025-08-08', '2025-08-15'); 
+
+--Cuarta tabla: MULTAS
+--Aquí se registran las multas a los préstamos
+--Cada multa está asociada a un préstamo y debe cumplir con un estado ('pendiente' o 'pagada')
+CREATE TABLE multas (
+id_multa INT PRIMARY KEY IDENTITY(1,1),
+id_prestamos INT NOT NULL,
+valor_multa INT NOT NULL,
+motivo VARCHAR (200),
+estado VARCHAR(10) CHECK (estado IN('pendiente','pagada'))
+);
+
+--Agregamos la FK con constraint (otro método diferente a cuando creamos prestamos)
+ALTER TABLE multas
+ADD CONSTRAINT id_prestamo
+FOREIGN KEY (id_prestamos)
+REFERENCES prestamos(id_prestamo)
+
+--Insertamos 5 datos iniciales en multas
+INSERT INTO multas (id_prestamos, valor_multa, motivo, estado) VALUES
+(2, 15000, 'Devolución tardía de 2 días', 'pendiente'),
+(4, 20000, 'Libro rayado', 'pagada'),
+(5, 10000, 'Retraso en la entrega', 'pendiente'),
+(7, 25000, 'Pérdida parcial del libro', 'pagada'),
+(9, 30000, 'No devolución del libro en el tiempo estipulado', 'pendiente');
+
+--Ejemplo de UPDATE: modifico un motivo en multas
+UPDATE multas
+SET motivo = 'Devolucion tardia de 4 dias'
+WHERE id_prestamos = 2;
+
+--Ejemplo de DELETE: elimino una multa por id_prestamos
+DELETE FROM multas
+WHERE id_prestamos = 9;
+
+--Agrego más registros a multas para completar los 10
+INSERT INTO multas (id_prestamos, valor_multa, motivo, estado) VALUES
+(1, 50000, 'Devolución con 2 días de retraso', 'pagada'),
+(3, 80000, 'Libro devuelto con daño en la portada', 'pendiente'),
+(5, 30000, 'Entrega con 1 día de retraso', 'pagada'),
+(6, 10000, 'No devolución del libro en la fecha acordada', 'pendiente'),
+(7, 20000, 'Página arrancada del libro', 'pagada'),
+(10, 40000, 'Retraso de 2 días y libro rayado', 'pendiente');
+
+--INNER JOIN 1: relación de préstamos con libros
+--Muestra qué libro fue prestado y por qué usuario
+SELECT prestamos.id_usuarios, libros.titulo
+FROM prestamos
+INNER JOIN libros ON prestamos.id_libros = libros.id_libros;
+
+--INNER JOIN 2: relación de préstamos con libros y usuarios
+--Muestra nombre del usuario, libro prestado y fecha
+SELECT usuarios.nombre, libros.titulo, prestamos.fecha_prestamo
+FROM prestamos
+INNER JOIN libros ON prestamos.id_libros = libros.id_libros
+INNER JOIN usuarios ON prestamos.id_usuarios = usuarios.id_usuarios;
+
+--Procedimiento almacenado 1: Registrar un nuevo préstamo
+CREATE PROCEDURE RegistrarPrestamos
+    @id_usuario INT,
+    @id_libro INT,
+    @fecha_prestamo DATE,
+    @fecha_devolucion DATE
+AS
+BEGIN
+    INSERT INTO prestamos (id_usuarios, id_libros, fecha_prestamo, fecha_devolucion)
+    VALUES (@id_usuario, @id_libro, @fecha_prestamo, @fecha_devolucion);
+END;
+GO
+
+--Ejecutar procedimiento RegistrarPrestamos
+EXEC RegistrarPrestamos 1, 3, '2025-09-11', '2025-09-18';
+
+--Procedimiento almacenado 2: Ver préstamos de un usuario específico
+CREATE PROCEDURE VerPrestamoUsuario
+    @id_usuario INT
+AS
+BEGIN
+    SELECT 
+        u.nombre AS Usuario,
+        l.titulo AS Libro,
+        p.fecha_prestamo AS FechaPrestamo,
+        p.fecha_devolucion AS FechaDevolucion
+    FROM prestamos p
+    INNER JOIN usuarios u ON p.id_usuarios = u.id_usuarios
+    INNER JOIN libros l ON p.id_libros = l.id_libros
+    WHERE u.id_usuarios = @id_usuario;
+END;
+GO
+
+--Ejecutar procedimiento VerPrestamoUsuario (ejemplo con usuario 3)
+EXEC VerPrestamoUsuario 3;
+
+--Procedimiento para ACTUALIZAR la fecha de devolución de un préstamo
+CREATE PROCEDURE ActualizarPrestamo
+    @id_prestamo INT,
+    @nueva_fecha_devolucion DATE
+AS
+BEGIN
+    UPDATE prestamos
+    SET fecha_devolucion = @nueva_fecha_devolucion
+    WHERE id_prestamo = @id_prestamo;
+END;
+GO
+
+--Actualizar la fecha de devolución de un préstamo
+EXEC ActualizarPrestamo 3, '2025-09-20';
+
+
+
+--Procedimiento para ELIMINAR un préstamo
+CREATE PROCEDURE EliminarPrestamo
+    @id_prestamo INT
+AS
+BEGIN
+    DELETE FROM prestamos
+    WHERE id_prestamo = @id_prestamo;
+END;
+GO
+
+--Eliminar un préstamo
+EXEC EliminarPrestamo 4;
+
+</code></pre>
+
+
+
+    <footer>
+        <div class="integrantes">
+            <h2>INTEGRANTES</h2>
+            <p>Edison Santiago Vanegas</p>
+            <p>Mateo Montoya Ramirez</p>
+            <p>Miguel Ángel Lozano</p>
+        </div>
+        <div class="attention_a">
+            <h2>Horario de atención</h2>
+            <p>Lunes a Viernes: 9:00 - 18:00</p>
+            <p>Sábados: 10:00 - 14:00</p>
+        </div>
+        <div class="redes">
+            <a href="#"><img src="imagenes/facebook.png" alt="Logo facebook"> libreriatodoamil </a>
+            <a href="#"><img src="./imagenes/instagram.png" alt=""> @libreriatodomil </a>
+            <a href="#"><img src="./imagenes/whatsapp.png" alt="Logo Whatsap"> Libreria Todo a Mil </a>
+        </div>
+        <div class="derechos_reservados">
+            <p>Todos los derechos son reservados ©️</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

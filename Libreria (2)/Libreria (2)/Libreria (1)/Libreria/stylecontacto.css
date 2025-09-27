@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #fff;
+  font-family: sans-serif;
+  color: #333;
+}
+    
+header {
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(to right, #ac7b1f, #ddd, #ac7b1f);
+}
+header img {
+  width: 18rem;
+  height: 12rem;
+  object-fit: cover;
+}
+
+/* Navegacion */
+.barranav {
+  z-index: 1;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  display: flex;
+  background: linear-gradient(to right, #744612, #a7753d, #744612);
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.navlink {
+  font-size: 1.2rem;
+  color: #fff;
+  padding: 1rem;
+  text-decoration: none;
+  margin: 0.2rem;
+}
+.navlink:hover {
+  color: #f3ff45;
+  transition: 0.6s;
+}
+
+main {
+  background-color: #f7f7f7;
+  padding: 2rem 1rem;
+  line-height: 1.6;
+  height: 80%;
+}
+
+/* Bienvenida */
+.titulocont {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.welcome_section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #125325;
+}
+
+/* Info rápida */
+.infocontact {
+  padding: 1.5rem;
+  background: #fff;
+  margin: 1rem auto;
+  max-width: 700px;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.infocontact h3 {
+  color: #125325;
+  margin-bottom: 1rem;
+}
+
+/* Formulario */
+.formulariocontact {
+  padding: 2rem;
+  margin: 1.5rem auto;
+  max-width: 700px;
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.formulariocontact h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #125325;
+}
+.formulariocontact form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.formulariocontact label {
+  font-weight: bold;
+}
+.formulariocontact input,
+.formulariocontact textarea {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 0.4rem;
+  font-size: 1rem;
+}
+.formulariocontact input:focus,
+.formulariocontact textarea:focus {
+  border-color: #125325;
+  outline: none;
+  box-shadow: 0 0 6px #12532555;
+}
+.formulariocontact button {
+  padding: 0.9rem;
+  border: none;
+  border-radius: 0.4rem;
+  background: linear-gradient(to right, #744612, #a7753d, #744612);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.formulariocontact button:hover {
+  background: #125325;
+  transition: 0.4s;
+}
+
+/* Footer */
+footer {
+  padding: 2rem;
+  color: #fff;
+  background-color: #000;
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+footer h2 {
+  margin-bottom: 1rem;
+}
+.integrantes, .attention_a, .redes {
+  width: 20rem;
+  text-align: center;
+}
+.redes a {
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.redes a:hover {
+  color: #e8f539;
+  transition: 0.7s;
+}
+.redes img {
+  width: 2rem;
+}
+.derechos_reservados {
+  width: 100%;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+
+
+.card {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.card img {
+  height: 250px;
+  object-fit: cover;
+}
+.card img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  margin: 1rem auto 0;
+  display: block;
+}

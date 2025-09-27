@@ -1,0 +1,111 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background: linear-gradient(to bottom, #f4e1c1, #fff8e7);
+    background-image: url(./imagenes/fondo.jpg);
+
+}
+
+@font-face {
+    font-family:'cute';
+    src: url(fonts/cute_sunrise/Cute\ Sunrise.otf);
+}
+
+
+body {
+    background-image: url(./imagenes/fondo_libro.png);
+    object-fit: cover;
+    background-size:70% 89%;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    font-family: 'cute';
+    }
+
+.login {
+    position: absolute;
+    left: 28%;
+    top: 18%;
+    width: 45%;
+    min-height: 59vh;
+    max-height: 60vh;
+    display: flex;
+    flex-flow: row nowrap;
+    text-align: center;
+}
+
+.login .credenciales {
+    flex-basis: 49%;
+    border-radius: 3%;
+    text-transform: uppercase;
+}
+
+.login .credenciales label {
+    padding-left: 0.5rem;
+}
+
+.login .credenciales input {
+    width: 90%;
+    margin-top: 1rem;
+    margin-bottom: 6%;
+    border-radius: 12px;
+    border: none;
+    padding: 1.2%;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    background-color: #eaeaea;
+    text-indent: 0.4rem;
+}
+
+.login .credenciales input:focus{
+    border: none;
+    outline: none;
+    border-bottom: 1px solid #000;
+    border-left: 1px solid #000;
+    background-color: #fff;
+}
+
+.login .credenciales input::placeholder {
+    text-align: center;
+}
+
+.login .credenciales .login_title {
+    margin-bottom: 2.5rem;
+    font-size: 1.2rem;
+    color: #fff;
+    text-shadow: 0 0 0.3rem #83561cde, 0 0 0.6rem #68481f88, 0 0 1.2rem #83561cd2, 0 0 2.4rem, 0 0 4.8rem;
+}
+
+.login .credenciales p {
+    margin-bottom: 2rem;
+}
+
+.login .credenciales a {
+    text-decoration: none;
+}
+
+.login .credenciales a .login_buttom {
+    display: flex;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 1rem;
+    margin: auto;
+    background-color: #ff4b4b;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login .img_logo {
+    flex-basis: 50%;
+    margin: auto;
+}
+
+.login .img_logo img{
+    width: 80%;
+}
+

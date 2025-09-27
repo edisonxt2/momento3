@@ -1,0 +1,196 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #fff;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(to right, #ac7b1f, #ddd,#ac7b1f)
+}
+
+/* header h1 {
+    position: sticky;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.4rem;
+    padding: 1.1rem 0;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    color: #222;
+    z-index: 2;
+    align-items: center;
+    align-content: center;
+} */
+
+header img {
+    width: 18rem;
+    height: 12rem;
+    object-fit: cover;
+}
+
+.nav_bar {
+    z-index: 1;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    display: flex;
+    background: linear-gradient(to right,#744612,#a7753d,#744612);
+    flex-flow: row wrap;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.nav_link {
+    font-size: 1.2rem;
+    color: #fff;
+    padding: 1.1rem;
+    text-decoration: none;
+    margin: 0.2rem;
+}
+
+.nav_link:hover {
+    text-decoration: none;
+    color: #f3ff45;
+    transition: all 0.6s;
+}
+
+.servicios {
+  width: 70%;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;           /* fondo blanco básico */
+  border: 1px solid #000;     /* borde negro sencillo */
+}
+
+.servicios h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #000;                /* título en negro */
+}
+
+.servicios form {
+  display: flex;
+  flex-direction: column;
+}
+
+.servicios label {
+  margin-top: 1rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.servicios input,
+.servicios textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.5rem;
+  border: 1px solid #000;     /* borde simple negro */
+  font-size: 1rem;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+.botones button {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  color: #fff;
+}
+
+.botones .editar {
+  background-color: orange;
+}
+
+.botones .eliminar {
+  background-color: red;
+}
+
+.botones .enviar {
+  background-color: green;
+}
+
+.botones button:hover {
+  opacity: 0.9;
+}
+
+footer{
+    padding: 2rem;
+    color: #fff;
+    height: auto;
+    font-weight: bold;
+    flex-flow: row wrap;
+    gap: 1.4rem;
+    background-color: #000;
+    display: flex;
+    justify-content: space-evenly;
+
+}
+
+.integrantes {
+    width: 20rem;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.integrantes h2 {
+    margin-bottom: 1rem;
+}
+
+.attention_a {
+    text-align: center;
+    width: 20rem;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 0.5rem;
+}
+
+.redes {
+    align-items: center;
+    width: 20rem;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+
+}
+
+.redes a {
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    text-indent: 1rem;
+}
+
+.redes a:hover {
+    color: #e8f539;
+    transition: all 0.7s;
+}
+
+.redes a img {
+    width: 2.5rem;
+}
+
+.derechos_reservados{
+    width: 100%;
+    justify-content: center;
+    align-content: center;
+    text-align: center;
+    /* background-color: #2c8045;
+    padding: 0.5rem 0;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0px 0px 4px #fff6; */
+}
